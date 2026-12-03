@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>解螺丝</title>
+<style>html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}</style></head><body><canvas id="game" tabindex="0"></canvas>
+<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"解螺丝","rules":{"duration":60,"hearts":3,"heroSpeed":320,"enemySpeed":120,"enemySpeedGrowth":3,"enemySpawnEvery":4,"maxEnemies":8,"maxPickups":5,"heroSize":76,"enemySize":68,"pickupSize":44,"shield":{"enabled":false,"every":3,"seconds":4}},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"pickup":{"tile":false,"custom":false},"background":{"tile":true,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","pickup":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHbG93aW5nIHBhcGVyIGxhbnRlcm4uIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIFNvZnQgZ2xvdyAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxNDIiIHI9Ijg0IiBmaWxsPSIjZmZkNjZiIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTQyIiByPSI2MCIgZmlsbD0iI2ZmYzk0ZCIgb3BhY2l0eT0iMC40Ii8+CiAgPCEtLSBIYW5naW5nIHN0cmluZyAtLT4KICA8bGluZSB4MT0iMTI4IiB5MT0iMTYiIHgyPSIxMjgiIHkyPSI0NiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVG9wIGNhcCAtLT4KICA8cmVjdCB4PSI5MiIgeT0iNDQiIHdpZHRoPSI3MiIgaGVpZ2h0PSIxOCIgcng9IjgiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBSaWJzIC0tPgogIDxwYXRoIGQ9Ik0xMTIgNjBjMCA0MiAxNiA2OCAxNiA5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cGF0aCBkPSJNMTQ0IDYwYzAgNDItMTYgNjgtMTYgOTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGEyYiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTEyOCA2MHY5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIExhbnRlcm4gYm9keSAtLT4KICA8cGF0aCBkPSJNODggNjJjMCA1NCAxOCA4NCA0MCA4NHM0MC0zMCA0MC04NGMwLTYtOC0xMi0yMC0xMmgtNDBjLTEyIDAtMjAgNi0yMCAxMnoiIGZpbGw9IiNmZmM5NGQiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHBhdGggZD0iTTg4IDY2aDgwIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTkyIDE0NmMwIDggOCAxMiAxNCAxMmg0NGM2IDAgMTQtNCAxNC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gQm90dG9tIGNhcCAtLT4KICA8cmVjdCB4PSI5NCIgeT0iMTUwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gVGFzc2VsIC0tPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIxNjYiIHgyPSIxMjgiIHkyPSIxOTIiIHN0cm9rZT0iI2U4NWQzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTIwIDE5MmM0IDEyIDEyIDEyIDE2IDB6IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwhLS0gSW5uZXIgZ2xvdyAtLT4KICA8ZWxsaXBzZSBjeD0iMTI4IiBjeT0iMTE2IiByeD0iMjIiIHJ5PSIzMCIgZmlsbD0iI2ZmZjNjNCIgb3BhY2l0eT0iMC45Ii8+Cjwvc3ZnPgo=","background":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPCEtLSBUb3AtZG93biBncmFzcyBtZWFkb3cgdGlsZS4gT3BhcXVlLCBzZWFtbGVzczsgZGV0YWlscyBrZXB0IGNsZWFyIG9mIGVkZ2VzLiAtLT4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzdmYmY1YSIvPgogIDwhLS0gU29mdCBtb3R0bGluZyAtLT4KICA8Y2lyY2xlIGN4PSI4MCIgY3k9IjkwIiByPSI3MCIgZmlsbD0iIzc0YjE1MSIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iNDMwIiBjeT0iMTIwIiByPSI4MCIgZmlsbD0iIzhhYzg2NiIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iNDIwIiByPSI5MCIgZmlsbD0iIzhhYzg2NiIgb3BhY2l0eT0iMC41Ii8+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iNDAwIiByPSI3MCIgZmlsbD0iIzc0YjE1MSIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxMjAiIGZpbGw9IiM3NmIzNTIiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJsYWRlcyBvZiBncmFzcyAtLT4KICA8ZyBzdHJva2U9IiM1ZTlhNDEiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjg1Ij4KICAgIDxwYXRoIGQ9Ik05MCAxNjBjOC0xNCA2LTI2IDAtMzQiLz4KICAgIDxwYXRoIGQ9Ik0xNTAgMzQwYzEwLTE2IDgtMzAgMC00MCIvPgogICAgPHBhdGggZD0iTTM2MCAxOTBjOC0xNCA2LTI2IDAtMzQiLz4KICAgIDxwYXRoIGQ9Ik0zMDAgNDIwYzEwLTE2IDgtMzAgMC00MCIvPgogICAgPHBhdGggZD0iTTQyMCAzMDBjOC0xNCA2LTI2IDAtMzQiLz4KICAgIDxwYXRoIGQ9Ik0xOTAgMjQwYzgtMTQgNi0yNiAwLTM0Ii8+CiAgICA8cGF0aCBkPSJNMzMwIDMzMGM4LTE0IDYtMjYgMC0zNCIvPgogIDwvZz4KICA8IS0tIFBlYmJsZXMgLS0+CiAgPGVsbGlwc2UgY3g9IjIyMCIgY3k9IjE0MCIgcng9IjIwIiByeT0iMTQiIGZpbGw9IiNiOWM0YjAiIHN0cm9rZT0iIzhmOWE4OCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPGVsbGlwc2UgY3g9IjIzMiIgY3k9IjE0NiIgcng9IjEwIiByeT0iNyIgZmlsbD0iI2NmZDhjNyIgb3BhY2l0eT0iMC45Ii8+CiAgPGVsbGlwc2UgY3g9IjM1MCIgY3k9IjM2MCIgcng9IjE2IiByeT0iMTEiIGZpbGw9IiNiOWM0YjAiIHN0cm9rZT0iIzhmOWE4OCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPGVsbGlwc2UgY3g9IjMwMCIgY3k9IjE4MCIgcng9IjEyIiByeT0iOCIgZmlsbD0iI2M0Y2RiYyIgc3Ryb2tlPSIjOGY5YTg4IiBzdHJva2Utd2lkdGg9IjUiLz4KICA8IS0tIEZsb3dlciAxIC0tPgogIDxnPgogICAgPGxpbmUgeDE9IjE1MCIgeTE9IjMwMCIgeDI9IjE1MCIgeTI9IjM1MCIgc3Ryb2tlPSIjM2M3YTJmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iMTM0IiBjeT0iMjkyIiByPSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxjaXJjbGUgY3g9IjE2NiIgY3k9IjI5MiIgcj0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNzYiIHI9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPGNpcmNsZSBjeD0iMTUwIiBjeT0iMzA4IiByPSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI5MiIgcj0iMTAiIGZpbGw9IiNmMmMxNGUiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPC9nPgogIDwhLS0gRmxvd2VyIDIgLS0+CiAgPGc+CiAgICA8bGluZSB4MT0iMzkwIiB5MT0iMjUwIiB4Mj0iMzkwIiB5Mj0iMjk0IiBzdHJva2U9IiMzYzdhMmYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8Y2lyY2xlIGN4PSIzNzYiIGN5PSIyNDQiIHI9IjEwIiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPGNpcmNsZSBjeD0iNDA0IiBjeT0iMjQ0IiByPSIxMCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxjaXJjbGUgY3g9IjM5MCIgY3k9IjIzMCIgcj0iMTAiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8Y2lyY2xlIGN4PSIzOTAiIGN5PSIyNTgiIHI9IjEwIiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPGNpcmNsZSBjeD0iMzkwIiBjeT0iMjQ0IiByPSI5IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNSIvPgogIDwvZz4KICA8IS0tIEZsb3dlciAzIChzbWFsbCBidWQpIC0tPgogIDxnPgogICAgPGxpbmUgeDE9IjI2MCIgeTE9Ijg2IiB4Mj0iMjYwIiB5Mj0iMTEyIiBzdHJva2U9IiMzYzdhMmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8Y2lyY2xlIGN4PSIyNjAiIGN5PSI4MCIgcj0iOSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxjaXJjbGUgY3g9IjI2MCIgY3k9IjgwIiByPSI0LjUiIGZpbGw9IiNmMmMxNGUiLz4KICA8L2c+Cjwvc3ZnPgo="}};</script>
+<script>/* 解螺丝 v2 — color-order screw puzzle (Screw Jam grammar).
+ * Screws have colors. The active collection box accepts ONE color at a
+ * time, in queue order; fill it with 3 to clear it. Off-color screws go
+ * to the buffer board (limited holes) — buffer full with no collectible
+ * screw exposed means you are stuck. Plates stack and cover screws;
+ * when a plate hangs on its last screw it swings down and may cover
+ * other screws. Variants: star screws (no buffering), rope-linked
+ * pairs (move together), frozen screws (color hidden until thawed).
+ * Boosters: +1 buffer hole, hammer (smash a plate), +1 collection box.
+ * No timer. Vanilla JS, one classic script.
+ * The page defines window.GAME = {title, rules, slots, assets}. */
+(function () {
+  'use strict';
+
+  var GAME = (typeof window !== 'undefined' && window.GAME) || {};
+  var TITLE = GAME.title || '解螺丝';
+
+  /* ---------- canvas ---------- */
+  var canvas = document.getElementById('game');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'game';
+    canvas.tabIndex = 0;
+    canvas.style.display = 'block';
+    canvas.style.width = '100vw';
+    canvas.style.height = '100vh';
+    canvas.style.touchAction = 'none';
+    canvas.style.webkitTapHighlightColor = 'transparent';
+    canvas.style.outline = 'none';
+    canvas.style.background = '#1d2733';
+    (document.body || document.documentElement).appendChild(canvas);
+  }
+  var ctx = canvas.getContext('2d');
+
+  var TAU = Math.PI * 2;
+  var clamp = function (v, a, b) { return v < a ? a : (v > b ? b : v); };
+  var world = { w: 720, h: 1280 };
+  var dpr = 1, fitScale = 1, ox = 0, oy = 0;
+
+  /* ---------- audio (WebAudio synth, mute-switch friendly) ---------- */
+  var audio = null, muted = false;
+  function ensureAudio() {
+    try {
+      if (!audio) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audio = new AC();
+      }
+      if (audio && audio.state === 'suspended') { var p = audio.resume(); if (p && p.catch) p.catch(function () {}); }
+    } catch (e) { /* ignore */ }
+  }
+  function beep(freq, dur, type, vol, slideTo, delay) {
+    if (!audio || muted) return;
+    try {
+      var t = audio.currentTime + (delay || 0);
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(vol || 0.08, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) { /* ignore */ }
+  }
+  var sfx = {
+    tap: function () { beep(1250, 0.05, 'square', 0.045); beep(1900, 0.04, 'sine', 0.03, null, 0.02); },
+    deny: function () { beep(150, 0.13, 'sawtooth', 0.05); },
+    buffer: function () { beep(620, 0.07, 'sine', 0.06, 480); },
+    box: function () { beep(880, 0.08, 'triangle', 0.08); beep(1174, 0.1, 'triangle', 0.07, null, 0.07); },
+    clear: function () { [659, 784, 988, 1318].forEach(function (f, i) { beep(f, 0.12, 'triangle', 0.075, null, i * 0.06); }); },
+    fall: function () { beep(320, 0.34, 'sine', 0.09, 58); },
+    smash: function () { beep(190, 0.2, 'sawtooth', 0.09, 60); beep(90, 0.26, 'square', 0.06, 40, 0.03); },
+    thaw: function () { beep(1560, 0.09, 'sine', 0.05, 2100); },
+    win: function () { [523, 659, 784, 1046, 1318].forEach(function (f, i) { beep(f, 0.16, 'triangle', 0.08, null, i * 0.1); }); },
+    lose: function () { beep(220, 0.42, 'triangle', 0.08, 104); },
+    click: function () { beep(980, 0.045, 'sine', 0.05); }
+  };
+
+/*__LOGIC_BEGIN__*/
+  /* ================= pure game logic (shared with the QA solver) ==== */
+  var SJ = (function () {
+    var COLORS = {
+      R: { name: '红', hex: '#e5484d', dark: '#a92c31' },
+      B: { name: '蓝', hex: '#3e7bdb', dark: '#27548f' },
+      G: { name: '绿', hex: '#46a758', dark: '#2c6e3e' },
+      Y: { name: '黄', hex: '#f0b41c', dark: '#a97a0d' },
+      P: { name: '紫', hex: '#8e4ec6', dark: '#5f3290' },
+      O: { name: '橙', hex: '#f76b15', dark: '#b34a0c' }
+    };
+    function slotPattern(n) {
+      switch (n) {
+        case 2: return [[0.28, 0.5], [0.72, 0.5]];
+        case 3: return [[0.27, 0.3], [0.73, 0.3], [0.5, 0.74]];
+        case 4: return [[0.27, 0.3], [0.73, 0.3], [0.27, 0.72], [0.73, 0.72]];
+        case 5: return [[0.25, 0.28], [0.75, 0.28], [0.5, 0.52], [0.25, 0.76], [0.75, 0.76]];
+        case 6: return [[0.24, 0.27], [0.5, 0.27], [0.76, 0.27], [0.24, 0.73], [0.5, 0.73], [0.76, 0.73]];
+        case 7: return [[0.24, 0.24], [0.5, 0.24], [0.76, 0.24], [0.5, 0.5], [0.24, 0.76], [0.5, 0.76], [0.76, 0.76]];
+        case 8: return [[0.24, 0.22], [0.5, 0.22], [0.76, 0.22], [0.24, 0.5], [0.76, 0.5], [0.24, 0.78], [0.5, 0.78], [0.76, 0.78]];
+      }
+      var out = [], cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), i, r, c;
+      for (i = 0; i < n; i++) { r = Math.floor(i / cols); c = i % cols; out.push([(c + 0.5) / cols, (r + 0.5) / rows]); }
+      return out;
+    }
+    function R(x, y, w, h, z, tint) { return { s: 'r', x: x, y: y, w: w, h: h, z: z, tint: tint }; }
+    function C(cx, cy, r, z, tint) { return { s: 'c', cx: cx, cy: cy, r: r, z: z, tint: tint }; }
+    var TEMPLATES = {
+      L1: [R(90, 560, 440, 170, 0, '#7a5c38'), R(140, 330, 440, 170, 1, '#5d7d99')],
+      A: [R(90, 340, 240, 190, 0, '#4f83cc'), R(390, 340, 240, 190, 0, '#e0a458'), R(240, 440, 240, 160, 1, '#63b06a')],
+      B: [C(250, 470, 120, 0, '#4db6ac'), R(280, 340, 300, 200, 1, '#ef7d54'), R(140, 650, 240, 150, 0, '#9575cd')],
+      C: [R(90, 330, 300, 190, 0, '#4f83cc'), C(420, 440, 120, 1, '#ef7d54'), R(200, 640, 320, 170, 0, '#63b06a')],
+      D: [R(80, 320, 260, 170, 0, '#4f83cc'), R(380, 320, 260, 170, 0, '#e0a458'), C(360, 620, 130, 1, '#4db6ac'), R(170, 660, 380, 170, 2, '#9575cd')],
+      E: [C(200, 440, 115, 0, '#4db6ac'), R(240, 330, 320, 190, 1, '#ef7d54'), R(110, 620, 320, 180, 0, '#4f83cc'), C(450, 710, 120, 2, '#e0a458')],
+      F: [R(80, 320, 250, 170, 0, '#4f83cc'), R(390, 320, 250, 170, 0, '#e0a458'), C(360, 545, 135, 1, '#4db6ac'), R(100, 600, 240, 180, 2, '#9575cd'), R(380, 600, 240, 180, 2, '#63b06a')],
+      G: [R(80, 330, 560, 170, 0, '#4f83cc'), R(110, 450, 500, 170, 1, '#e0a458'), R(140, 570, 440, 170, 2, '#63b06a')],
+      I: [R(120, 600, 480, 300, 0, '#4f83cc'), R(160, 420, 400, 260, 1, '#e0a458'), R(200, 300, 320, 200, 2, '#63b06a')],
+      J: [C(210, 450, 120, 0, '#4f83cc'), C(510, 450, 120, 0, '#e0a458'), C(210, 760, 120, 0, '#63b06a'), C(510, 760, 120, 0, '#9575cd'), C(360, 600, 145, 1, '#4db6ac')],
+      L: [R(80, 620, 560, 280, 0, '#4f83cc'), R(120, 450, 480, 250, 1, '#e0a458'), R(170, 310, 380, 210, 2, '#63b06a'), C(180, 480, 95, 1, '#9575cd'), C(540, 480, 95, 1, '#4db6ac')]
+    };
+    /* Level spec: t=template, counts=screws per plate, boxes=color queue
+     * (each box needs 3 of its color), colors=flat per-plate color string,
+     * buffer=buffer holes, stars/links/frozen use flat screw indices. */
+    var LEVELS = [
+      { t: 'L1', counts: [5, 4], buffer: 5, boxes: 'RBG', colors: 'BGBGB' + 'RRRG', tutorial: true },
+      { t: 'A', counts: [4, 4, 4], buffer: 5, boxes: 'RBGY', colors: 'RRBB' + 'GGYY' + 'RBGY' },
+      { t: 'B', counts: [4, 4, 4], buffer: 5, boxes: 'RBGY', colors: 'RRGG' + 'BBYY' + 'RBGY' },
+      { t: 'C', counts: [5, 4, 6], buffer: 5, boxes: 'RBGYB', colors: 'RBBBG' + 'BBGY' + 'RRBGYY' },
+      { t: 'D', counts: [3, 3, 4, 5], buffer: 4, boxes: 'RBGYP', colors: 'RGB' + 'YPR' + 'BGYP' + 'RGBYP' },
+      { t: 'E', counts: [4, 5, 4, 5], buffer: 5, boxes: 'RBGYPO', colors: 'GBYP' + 'RGYPO' + 'YPOO' + 'RRBBG' },
+      { t: 'G', counts: [6, 6, 6], buffer: 5, boxes: 'RBGYPO', colors: 'RBGYPO' + 'ORBGYP' + 'PORBGY' },
+      { t: 'B', counts: [6, 6, 6], buffer: 4, boxes: 'RBGYPO', colors: 'RGBYPO' + 'RBGYPO' + 'RBGYPO' },
+      { t: 'D', counts: [5, 5, 5, 6], buffer: 5, boxes: 'RBGYPOR', colors: 'RRBGO' + 'YPRRB' + 'RBGYP' + 'RGYPOO' },
+      { t: 'D', counts: [5, 5, 5, 6], buffer: 4, boxes: 'RBGYPOB', colors: 'BBGYR' + 'BPYRO' + 'BBGPO' + 'BGYPOR' },
+      { t: 'C', counts: [5, 5, 5], buffer: 5, boxes: 'RBGYP', colors: 'RRBGY' + 'PBRGY' + 'PPBGY', stars: [10] },
+      { t: 'A', counts: [7, 7, 7], buffer: 5, boxes: 'RBGYPOR', colors: 'RRBGOYP' + 'RRBGYPO' + 'RRBGYPO', stars: [10, 12, 18] },
+      { t: 'J', counts: [5, 5, 4, 4, 6], buffer: 5, boxes: 'RBGYPORB', colors: 'ORBGR' + 'BBYPR' + 'BBGY' + 'RBPO' + 'RRGYPO' },
+      { t: 'F', counts: [5, 5, 5, 5, 4], buffer: 4, boxes: 'RBGYPORB', colors: 'RRBGO' + 'BBYPR' + 'BBGYR' + 'RPYOR' + 'BGPO', stars: [12, 23] },
+      { t: 'I', counts: [8, 8, 8], buffer: 4, boxes: 'RBGYPORB', colors: 'RRBBGYPO' + 'RBBGYPOO' + 'RRRBBGYP' },
+      { t: 'F', counts: [6, 6, 5, 5, 5], buffer: 5, boxes: 'RBGYPORBG', colors: 'RRBBGG' + 'RRBBGG' + 'YPRBO' + 'YPGRO' + 'BGYPO' },
+      { t: 'J', counts: [6, 6, 5, 5, 5], buffer: 6, boxes: 'RBGYPORBG', colors: 'RRBBGG' + 'YPRRBO' + 'YBBGO' + 'RRGYP' + 'BGGPO', stars: [11, 25] },
+      { t: 'F', counts: [6, 5, 6, 5, 5], buffer: 4, boxes: 'RBGYPORBG', colors: 'RRBBGG' + 'YPRBO' + 'RRBBGG' + 'YPGRO' + 'BGYPO' },
+      { t: 'D', counts: [8, 8, 6, 8], buffer: 5, boxes: 'RBGYPORBGR', colors: 'RRRBBBGG' + 'RRRBBBGG' + 'RRRGYP' + 'GYYPPOOO' },
+      { t: 'C', counts: [6, 6, 6], buffer: 5, boxes: 'RBGYPO', colors: 'RBGYPO' + 'RBGYPO' + 'RBGYPO', links: [[0, 6]] },
+      { t: 'E', counts: [5, 5, 5, 6], buffer: 5, boxes: 'RBGYPOR', colors: 'RRBGO' + 'YPRRB' + 'BGYPO' + 'RRGYPO', links: [[2, 10], [5, 18]] },
+      { t: 'F', counts: [5, 5, 5, 5, 4], buffer: 5, boxes: 'RBGYPORB', colors: 'RRBGO' + 'BBYPR' + 'YBGBR' + 'RPYOR' + 'BGPO', links: [[3, 12]], stars: [18] },
+      { t: 'G', counts: [8, 8, 8], buffer: 5, boxes: 'RBGYPORB', colors: 'RRBBRYPO' + 'RRBBGYPO' + 'RGBBGYPO', links: [[0, 16]] },
+      { t: 'J', counts: [6, 6, 6, 6, 6], buffer: 5, boxes: 'RBGYPORBGR', colors: 'RRRBBB' + 'RRRGGG' + 'BBBGGG' + 'RRROOO' + 'YYYPPP', links: [[0, 18]], stars: [27] },
+      { t: 'F', counts: [7, 7, 7, 6, 6], buffer: 5, boxes: 'RBGYPORBGRY', colors: 'RRRBBBG' + 'RRRBBBG' + 'PGGYYYG' + 'RRRGYO' + 'YYPPOO', stars: [20], links: [[26, 31]] },
+      { t: 'C', counts: [6, 6, 6], buffer: 5, boxes: 'RBGYPO', colors: 'RBGYPO' + 'RBGYPO' + 'RBGYPO', frozen: { 1: 1, 7: 1 } },
+      { t: 'E', counts: [6, 6, 6, 6], buffer: 5, boxes: 'RBGYPORB', colors: 'RRBBGY' + 'RRBBGY' + 'PPOORB' + 'RBGYPO', frozen: { 4: 2, 10: 2, 21: 3 } },
+      { t: 'F', counts: [7, 6, 7, 6, 7], buffer: 4, boxes: 'RBGYPORBGRY', colors: 'RRRBBBG' + 'RRRGGG' + 'PBBYYYB' + 'RRRGYO' + 'GYYPPOO', frozen: { 29: 4 }, stars: [25], links: [[16, 27]] },
+      { t: 'J', counts: [8, 8, 6, 6, 8], buffer: 5, boxes: 'RBGYPORBGRYP', colors: 'RRRBBBGG' + 'RRRGGYYY' + 'BBBGGP' + 'RRRYYY' + 'PPPPPOOO', links: [[0, 22]], frozen: { 28: 4 }, stars: [33] },
+      { t: 'L', counts: [8, 8, 8, 6, 6], buffer: 5, boxes: 'RBGYPORBGRYP', colors: 'RBGGYYYP' + 'RRBBGGYP' + 'RRRBBBGG' + 'YYPPPO' + 'RRRPOO', links: [[0, 30]], frozen: { 33: 4 }, stars: [34] }
+    ];
+
+    function buildLevel(li) {
+      var spec = LEVELS[li];
+      var tpl = TEMPLATES[spec.t];
+      var plates = [], screws = [], flat = 0, pi, si;
+      var linkOf = {};
+      (spec.links || []).forEach(function (pr, gi) { linkOf[pr[0]] = gi; linkOf[pr[1]] = gi; });
+      for (pi = 0; pi < tpl.length; pi++) {
+        var g = tpl[pi];
+        var plate = { id: pi, s: g.s, x: g.x, y: g.y, w: g.w, h: g.h, cx: g.cx, cy: g.cy, r: g.r, z: g.z, tint: g.tint, dead: false, screwIds: [] };
+        var slots = slotPattern(spec.counts[pi]);
+        for (si = 0; si < spec.counts[pi]; si++) {
+          var fx = slots[si][0], fy = slots[si][1], px, py;
+          if (g.s === 'c') { px = g.cx + (fx - 0.5) * 2 * g.r; py = g.cy + (fy - 0.5) * 2 * g.r; }
+          else { px = g.x + fx * g.w; py = g.y + fy * g.h; }
+          var sc = {
+            id: flat, plateId: pi, x: Math.round(px), y: Math.round(py),
+            color: spec.colors.charAt(flat),
+            star: (spec.stars || []).indexOf(flat) >= 0,
+            link: (flat in linkOf) ? linkOf[flat] : -1,
+            thaw: (spec.frozen && spec.frozen[flat]) || 0
+          };
+          plate.screwIds.push(sc.id);
+          screws.push(sc);
+          flat++;
+        }
+        plates.push(plate);
+      }
+      return { idx: li, spec: spec, plates: plates, screws: screws, boxes: spec.boxes.split(''), bufferCap: spec.buffer };
+    }
+
+    function newState(level) {
+      return {
+        st: level.screws.map(function () { return 0; }), // 0 board, 1 buffer, 2 gone
+        actives: [{ color: level.boxes[0], fill: 0 }],
+        q: 1, cleared: 0,
+        bufferCap: level.bufferCap,
+        extraBox: false
+      };
+    }
+    function cloneState(s) {
+      return {
+        st: s.st.slice(),
+        actives: s.actives.map(function (a) { return { color: a.color, fill: a.fill }; }),
+        q: s.q, cleared: s.cleared, bufferCap: s.bufferCap, extraBox: s.extraBox
+      };
+    }
+    function plateRemaining(state, level, pi) {
+      var plate = level.plates[pi];
+      if (plate.dead) return 0;
+      var n = 0, i;
+      for (i = 0; i < plate.screwIds.length; i++) if (state.st[plate.screwIds[i]] === 0) n++;
+      return n;
+    }
+    function plateCenter(p) {
+      return p.s === 'c' ? { x: p.cx, y: p.cy } : { x: p.x + p.w / 2, y: p.y + p.h / 2 };
+    }
+    /* When a plate hangs on its last screw it swings/sags around it. */
+    function plateTransform(state, level, pi) {
+      var p = level.plates[pi], none = { dx: 0, dy: 0, rot: 0, px: 0, py: 0 };
+      if (plateRemaining(state, level, pi) !== 1) return none;
+      var pivot = null, i;
+      for (i = 0; i < p.screwIds.length; i++) {
+        var sc = level.screws[p.screwIds[i]];
+        if (state.st[sc.id] === 0) { pivot = sc; break; }
+      }
+      if (!pivot) return none;
+      if (p.s === 'c') return { dx: 0, dy: 16, rot: 0, px: pivot.x, py: pivot.y };
+      var c = plateCenter(p);
+      return { dx: 0, dy: 0, rot: (pivot.x < c.x ? 1 : -1) * 0.1, px: pivot.x, py: pivot.y };
+    }
+    function pointInPlate(p, tr, x, y) {
+      var px = x, py = y;
+      if (tr.rot) {
+        var dx = x - tr.px, dy = y - tr.py, cos = Math.cos(-tr.rot), sin = Math.sin(-tr.rot);
+        px = tr.px + dx * cos - dy * sin;
+        py = tr.py + dx * sin + dy * cos;
+      }
+      if (p.s === 'c') {
+        var ex = px - (p.cx + tr.dx), ey = py - (p.cy + tr.dy);
+        return ex * ex + ey * ey <= p.r * p.r;
+      }
+      return px >= p.x && px <= p.x + p.w && py >= p.y && py <= p.y + p.h;
+    }
+    function isExposed(state, level, screw) {
+      var myZ = screw.plateId < 0 ? -1 : level.plates[screw.plateId].z;
+      for (var i = 0; i < level.plates.length; i++) {
+        var q = level.plates[i];
+        if (q.id === screw.plateId || q.dead) continue;
+        if (q.z <= myZ) continue;
+        if (plateRemaining(state, level, q.id) === 0) continue;
+        if (pointInPlate(q, plateTransform(state, level, q.id), screw.x, screw.y)) return false;
+      }
+      return true;
+    }
+    function bufferUsed(state) { var n = 0, i; for (i = 0; i < state.st.length; i++) if (state.st[i] === 1) n++; return n; }
+    function activeBox(state, color) {
+      for (var i = 0; i < state.actives.length; i++) if (state.actives[i].color === color) return state.actives[i];
+      return null;
+    }
+    function isThawed(state, screw) { return state.cleared >= screw.thaw; }
+
+    function legalMoves(state, level) {
+      var moves = [], seenLink = {}, i, j;
+      var bufFree = state.bufferCap - bufferUsed(state);
+      function tryUnit(ids) {
+        var s0 = level.screws[ids[0]];
+        var status = state.st[s0.id];
+        for (j = 1; j < ids.length; j++) if (state.st[level.screws[ids[j]].id] !== status) return;
+        var color = s0.color, box = activeBox(state, color);
+        if (status === 1) { // buffer -> box only
+          if (box && box.fill + ids.length <= 3) moves.push({ ids: ids.slice(), dest: 'box', color: color });
+          return;
+        }
+        if (status !== 0) return;
+        for (j = 0; j < ids.length; j++) {
+          var sc = level.screws[ids[j]];
+          if (!isThawed(state, sc)) return;
+          if (!isExposed(state, level, sc)) return;
+        }
+        if (box && box.fill + ids.length <= 3) { moves.push({ ids: ids.slice(), dest: 'box', color: color }); return; }
+        var hasStar = ids.some(function (id) { return level.screws[id].star; });
+        if (!hasStar && bufFree >= ids.length) moves.push({ ids: ids.slice(), dest: 'buffer', color: color });
+      }
+      for (i = 0; i < level.screws.length; i++) {
+        var sc = level.screws[i];
+        if (state.st[sc.id] === 2) continue;
+        if (sc.link >= 0) {
+          if (seenLink[sc.link]) continue;
+          seenLink[sc.link] = true;
+          var ids = level.screws.filter(function (s2) { return s2.link === sc.link; }).map(function (s2) { return s2.id; });
+          tryUnit(ids);
+        } else {
+          tryUnit([sc.id]);
+        }
+      }
+      return moves;
+    }
+
+    function refillActives(state, level) {
+      var want = state.extraBox ? 2 : 1;
+      while (state.actives.length < want && state.q < level.boxes.length) {
+        state.actives.push({ color: level.boxes[state.q], fill: 0 });
+        state.q++;
+      }
+    }
+    function applyMove(state, level, move) {
+      var ns = cloneState(state), i;
+      var fell = [], clearedBox = false;
+      if (move.dest === 'box') {
+        var box = null;
+        for (i = 0; i < ns.actives.length; i++) if (ns.actives[i].color === move.color) { box = ns.actives[i]; break; }
+        move.ids.forEach(function (id) { ns.st[id] = 2; });
+        if (box) {
+          box.fill += move.ids.length;
+          if (box.fill >= 3) {
+            ns.actives.splice(ns.actives.indexOf(box), 1);
+            ns.cleared++;
+            clearedBox = true;
+            refillActives(ns, level);
+          }
+        }
+      } else {
+        move.ids.forEach(function (id) { ns.st[id] = 1; });
+      }
+      var touched = {};
+      move.ids.forEach(function (id) { var pid = level.screws[id].plateId; if (pid >= 0) touched[pid] = true; });
+      Object.keys(touched).forEach(function (pid) {
+        if (plateRemaining(ns, level, +pid) === 0 && !level.plates[+pid].dead) fell.push(+pid);
+      });
+      return { state: ns, fell: fell, clearedBox: clearedBox };
+    }
+    function isWon(state) { for (var i = 0; i < state.st.length; i++) if (state.st[i] !== 2) return false; return true; }
+    function isLost(state, level) { return !isWon(state) && legalMoves(state, level).length === 0; }
+    function stateKey(state) {
+      return state.st.join('') + '|' + state.actives.map(function (a) { return a.color + a.fill; }).join(',') +
+        '|' + state.q + '|' + state.cleared + '|' + state.bufferCap + '|' + (state.extraBox ? 1 : 0);
+    }
+    return {
+      COLORS: COLORS, LEVELS: LEVELS, TEMPLATES: TEMPLATES,
+      buildLevel: buildLevel, newState: newState, cloneState: cloneState,
+      plateRemaining: plateRemaining, plateTransform: plateTransform, plateCenter: plateCenter,
+      pointInPlate: pointInPlate, isExposed: isExposed, bufferUsed: bufferUsed,
+      activeBox: activeBox, isThawed: isThawed, legalMoves: legalMoves,
+      applyMove: applyMove, refillActives: refillActives,
+      isWon: isWon, isLost: isLost, stateKey: stateKey
+    };
+  })();
+/*__LOGIC_END__*/
+
+  /* ---------- game state (visual layer over SJ logic) ---------- */
+  var phase = 'title'; // title | playing | won | lost
+  var levelIdx = 0, maxUnlocked = 0;
+  var level = null, state = null;
+  var score = 0, elapsed = 0;
+  var anims = [];        // {kind:'fly'|'fall'|'pop', ...}
+  var bufferOrder = [];  // screw ids in buffer, in entry order
+  var shakeT = 0, shakeScrew = -1;
+  var restartGuard = 0, lastTime = 0, fps = 0, fpsAccum = 0, fpsFrames = 0;
+  var buttons = [];      // rebuilt each render
+  var btnAnim = {};      // action -> press animation 0..1
+  var settingsOpen = false;
+  var hammerMode = false;
+  var boosters = { hole: 1, hammer: 1, box: 1 };
+  var revived = false;
+  var toast = null;      // {text, t}
+  var tutStep = -1;      // -1 off, 0 collect red, 1 buffer the green, 2 done banner
+  var tutT = 0;
+  var boxPopT = 0;
+  try {
+    var saved = window.localStorage && window.localStorage.getItem('jsl_max');
+    if (saved !== null && saved !== undefined) maxUnlocked = clamp(parseInt(saved, 10) || 0, 0, SJ.LEVELS.length - 1);
+  } catch (e) { /* ignore */ }
+  levelIdx = maxUnlocked;
+
+  function saveProgress() {
+    try { if (window.localStorage) window.localStorage.setItem('jsl_max', String(maxUnlocked)); } catch (e) { /* ignore */ }
+  }
+  function showToast(text) { toast = { text: text, t: 1.6 }; }
+
+  function loadLevel(i) {
+    levelIdx = ((i % SJ.LEVELS.length) + SJ.LEVELS.length) % SJ.LEVELS.length;
+    level = SJ.buildLevel(levelIdx);
+    state = SJ.newState(level);
+    anims = [];
+    bufferOrder = [];
+    hammerMode = false;
+    settingsOpen = false;
+    boosters = { hole: 1, hammer: 1, box: 1 };
+    revived = false;
+    elapsed = 0;
+    boxPopT = 0;
+    tutStep = level.spec.tutorial ? 0 : -1;
+    tutT = 0;
+  }
+  function busy() { return anims.length > 0; }
+  function screwById(id) { return level.screws[id]; }
+
+  /* ---------- tutorial helpers (level 1) ---------- */
+  function tutAllowed() {
+    if (tutStep === 0) return level.screws.filter(function (s) { return s.color === 'R' && state.st[s.id] === 0; }).map(function (s) { return s.id; });
+    if (tutStep === 1) {
+      var g = level.screws.filter(function (s) { return s.color === 'G' && s.plateId === 1 && state.st[s.id] === 0; });
+      return g.map(function (s) { return s.id; });
+    }
+    return null;
+  }
+  function tutAdvance() {
+    if (tutStep === 0 && state.cleared >= 1) { tutStep = 1; showToast('第一步完成！'); }
+    else if (tutStep === 1) {
+      var g = level.screws.filter(function (s) { return s.color === 'G' && s.plateId === 1; })[0];
+      if (g && state.st[g.id] === 1) { tutStep = 2; tutT = 2.6; showToast('学会了，剩下的自己拆！'); }
+    }
+  }
+
+  /* ---------- moves ---------- */
+  var BOX_ZONE = { x: 40, y: 966, w: 640, h: 118 };
+  var BUF_ZONE = { x: 40, y: 1096, w: 640, h: 96 };
+  function boxPos(ai) {
+    return { x: BOX_ZONE.x + 18 + ai * 218, y: BOX_ZONE.y + 12, w: 196, h: 94 };
+  }
+  function boxSlotPos(ai, k) {
+    var b = boxPos(ai);
+    return { x: b.x + 42 + k * 56, y: b.y + b.h / 2 + 6 };
+  }
+  function bufferHolePos(i) {
+    var n = Math.max(state.bufferCap, bufferOrder.length);
+    var step = BUF_ZONE.w / n;
+    return { x: BUF_ZONE.x + step * (i + 0.5), y: BUF_ZONE.y + BUF_ZONE.h / 2 + 8 };
+  }
+  function nextBoxColor() {
+    return state.q < level.boxes.length ? level.boxes[state.q] : null;
+  }
+
+  function findMoveFor(screwId) {
+    var moves = SJ.legalMoves(state, level);
+    for (var i = 0; i < moves.length; i++) if (moves[i].ids.indexOf(screwId) >= 0) return moves[i];
+    return null;
+  }
+
+  function doMove(move) {
+    var before = state;
+    var res = SJ.applyMove(state, level, move);
+    var oldCleared = state.cleared;
+    state = res.state;
+    // destination coordinates for the fly animation
+    move.ids.forEach(function (id) {
+      var sc = screwById(id);
+      var dest, fromX = sc.x, fromY = sc.y;
+      if (before.st[id] === 1) {
+        var bi = bufferOrder.indexOf(id);
+        if (bi >= 0) { var hp0 = bufferHolePos(bi); fromX = hp0.x; fromY = hp0.y; }
+      }
+      if (move.dest === 'box') {
+        var ai = 0;
+        for (var i = 0; i < before.actives.length; i++) if (before.actives[i].color === move.color) ai = i;
+        var fillBefore = before.actives[ai] ? before.actives[ai].fill : 0;
+        var slot = fillBefore + move.ids.indexOf(id);
+        dest = boxSlotPos(ai, Math.min(slot, 2));
+        score += 10;
+      } else {
+        bufferOrder.push(id);
+        dest = bufferHolePos(bufferOrder.length - 1);
+        score += 2;
+      }
+      anims.push({ kind: 'fly', screw: sc, fx: fromX, fy: fromY, tx: dest.x, ty: dest.y, t: 0, destState: state.st[id] });
+    });
+    if (move.dest === 'box') {
+      // remove from buffer bookkeeping
+      move.ids.forEach(function (id) {
+        var ix = bufferOrder.indexOf(id);
+        if (ix >= 0) bufferOrder.splice(ix, 1);
+      });
+      if (res.clearedBox) { sfx.clear(); boxPopT = 0.35; score += 30; }
+      else sfx.box();
+    } else {
+      sfx.buffer();
+    }
+    res.fell.forEach(function (pid) {
+      var p = level.plates[pid];
+      anims.push({ kind: 'fall', plate: p, t: 0, fallY: 0, fallV: 0, rot: 0 });
+      score += 20;
+    });
+    if (res.fell.length) sfx.fall();
+    // thaw notifications
+    level.screws.forEach(function (sc) {
+      if (sc.thaw > 0 && oldCleared < sc.thaw && state.cleared >= sc.thaw) sfx.thaw();
+    });
+    tutAdvance();
+    checkEnd();
+  }
+
+  function tapScrew(sc) {
+    if (phase !== 'playing' || settingsOpen || busy()) return false;
+    if (!sc || state.st[sc.id] === 2) return false;
+    if (hammerMode) { denyFx(sc); return false; }
+    var allowed = tutAllowed();
+    if (allowed && allowed.indexOf(sc.id) < 0) { denyFx(sc); return false; }
+    var move = findMoveFor(sc.id);
+    if (!move) { denyFx(sc); return false; }
+    sfx.tap();
+    doMove(move);
+    return true;
+  }
+  function denyFx(sc) {
+    sfx.deny();
+    if (sc) { shakeT = 0.25; shakeScrew = sc.id; }
+  }
+
+  function checkEnd() {
+    if (phase !== 'playing') return;
+    if (SJ.isWon(state)) {
+      phase = 'won'; restartGuard = 0.8;
+      score += 150;
+      if (levelIdx > maxUnlocked) { maxUnlocked = levelIdx; saveProgress(); }
+      if (levelIdx + 1 > maxUnlocked && levelIdx + 1 < SJ.LEVELS.length) { maxUnlocked = levelIdx + 1; saveProgress(); }
+      sfx.win();
+      emitPhase();
+      return;
+    }
+    if (SJ.isLost(state, level)) {
+      phase = 'lost'; restartGuard = 0.8;
+      sfx.lose();
+      emitPhase();
+    }
+  }
+
+  /* ---------- boosters & revive (IAA rewarded points) ---------- */
+  function grantReward(slot, apply) {
+    // In the WeChat build GAME.watchRewardedAd handles the rewarded video
+    // (or the pre-100UV "首发限免" free grant). On the web it grants at once.
+    try {
+      if (typeof GAME.watchRewardedAd === 'function') {
+        GAME.watchRewardedAd(slot, function () { apply(); });
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    apply();
+  }
+  function useBooster(kind) {
+    if (phase !== 'playing' || settingsOpen) return;
+    if (kind === 'hammer') {
+      if (hammerMode) { hammerMode = false; return; }
+      if (boosters.hammer <= 0) { showToast('锤子已用完'); sfx.deny(); return; }
+      hammerMode = true;
+      showToast('点一块铁板，把它砸掉');
+      sfx.click();
+      return;
+    }
+    if (boosters[kind] <= 0) { showToast('本关已用完'); sfx.deny(); return; }
+    if (kind === 'box' && state.q >= level.boxes.length) { showToast('没有更多盒子了'); sfx.deny(); return; }
+    grantReward(kind, function () {
+      if (kind === 'hole') {
+        boosters.hole--;
+        state = SJ.cloneState(state);
+        state.bufferCap += 1;
+        showToast('钉板 +1 孔（首发限免）');
+        sfx.box();
+      } else if (kind === 'box') {
+        if (state.q >= level.boxes.length && state.actives.length >= 2) { showToast('没有更多盒子了'); return; }
+        boosters.box--;
+        state = SJ.cloneState(state);
+        state.extraBox = true;
+        SJ.refillActives(state, level);
+        showToast('收集盒 +1（首发限免）');
+        sfx.box();
+      }
+      checkEnd();
+    });
+  }
+  function smashPlate(plate) {
+    if (boosters.hammer <= 0) { hammerMode = false; return; }
+    boosters.hammer--;
+    hammerMode = false;
+    plate.dead = true;
+    anims.push({ kind: 'fall', plate: plate, t: 0, fallY: 0, fallV: 0, rot: 0, smash: true });
+    sfx.smash();
+    score += 5;
+    showToast('铁板砸掉了，螺丝留在板上');
+    checkEnd();
+  }
+  function revive() {
+    if (phase !== 'lost' || revived) return;
+    grantReward('revive', function () {
+      revived = true;
+      state = SJ.cloneState(state);
+      state.bufferCap += 2;
+      phase = 'playing';
+      showToast('复活！钉板 +2 孔（首发限免）');
+      emitPhase();
+    });
+  }
+
+  function startGame() { loadLevel(levelIdx); phase = 'playing'; emitPhase(); }
+  function nextLevel() { loadLevel(levelIdx + 1); phase = 'playing'; emitPhase(); }
+  function goTitle() { phase = 'title'; settingsOpen = false; hammerMode = false; emitPhase(); }
+
+  /* ---------- update ---------- */
+  function update(dt) {
+    if (restartGuard > 0) restartGuard -= dt;
+    if (shakeT > 0) shakeT -= dt;
+    if (boxPopT > 0) boxPopT -= dt;
+    if (toast) { toast.t -= dt; if (toast.t <= 0) toast = null; }
+    if (tutStep === 2) { tutT -= dt; if (tutT <= 0) tutStep = -1; }
+    if (phase === 'playing') elapsed += dt;
+    Object.keys(btnAnim).forEach(function (k) { if (btnAnim[k] > 0) btnAnim[k] = Math.max(0, btnAnim[k] - dt / 0.28); });
+    for (var i = anims.length - 1; i >= 0; i--) {
+      var a = anims[i];
+      if (a.kind === 'fly') {
+        a.t += dt / 0.2;
+        if (a.t >= 1) anims.splice(i, 1);
+      } else if (a.kind === 'fall') {
+        a.t += dt;
+        a.fallV += 2600 * dt;
+        a.fallY += a.fallV * dt;
+        a.rot += dt * 0.7;
+        if (a.fallY > 780) anims.splice(i, 1);
+      }
+    }
+    if (phase === 'playing' && !busy()) checkEnd();
+  }
+  function animatingScrew(id) {
+    for (var i = 0; i < anims.length; i++) if (anims[i].kind === 'fly' && anims[i].screw.id === id) return anims[i];
+    return null;
+  }
+
+  /* ---------- drawing helpers ---------- */
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fitFont(text, px, maxW, weight) {
+    var size = px;
+    ctx.font = (weight || '') + ' ' + size + 'px "PingFang SC","Microsoft YaHei",sans-serif';
+    while (size > 10 && ctx.measureText(text).width > maxW) {
+      size -= 2;
+      ctx.font = (weight || '') + ' ' + size + 'px "PingFang SC","Microsoft YaHei",sans-serif';
+    }
+  }
+  function shade(hex, amt) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = clamp((n >> 16) + amt, 0, 255), g = clamp(((n >> 8) & 255) + amt, 0, 255), b = clamp((n & 255) + amt, 0, 255);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+  var SCREW_R = 24;
+  function drawScrewShape(x, y, r, colorKey, opts) {
+    opts = opts || {};
+    var col = SJ.COLORS[colorKey] || { hex: '#c3c9d1', dark: '#8f97a1' };
+    ctx.save();
+    ctx.translate(x, y);
+    if (opts.frozen) {
+      var fg = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.2, 0, 0, r);
+      fg.addColorStop(0, '#e8f4fb'); fg.addColorStop(0.6, '#b9d9ea'); fg.addColorStop(1, '#7fb2d4');
+      ctx.fillStyle = fg;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (var k = 0; k < 6; k++) {
+        var a = k * Math.PI / 3;
+        ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.2, 0, TAU); ctx.fill();
+    } else {
+      var g = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.15, 0, 0, r);
+      g.addColorStop(0, shade(col.hex, 46));
+      g.addColorStop(0.55, col.hex);
+      g.addColorStop(1, col.dark);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(30,34,40,0.5)';
+      ctx.lineWidth = r * 0.08;
+      ctx.stroke();
+      if (opts.star) {
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.beginPath();
+        for (var i2 = 0; i2 < 10; i2++) {
+          var ang = -Math.PI / 2 + i2 * Math.PI / 5;
+          var rad = i2 % 2 === 0 ? r * 0.58 : r * 0.26;
+          var vx = Math.cos(ang) * rad, vy = Math.sin(ang) * rad;
+          if (i2 === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.strokeStyle = 'rgba(35,40,46,0.75)';
+        ctx.lineWidth = r * 0.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.52, 0); ctx.lineTo(r * 0.52, 0);
+        ctx.moveTo(0, -r * 0.52); ctx.lineTo(0, r * 0.52);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function platePath(p, tr) {
+    ctx.beginPath();
+    if (p.s === 'c') ctx.arc(p.cx + tr.dx, p.cy + tr.dy, p.r, 0, TAU);
+    else rr(p.x, p.y, p.w, p.h, 24);
+  }
+  function drawPlateBody(p, tr, alphaMul) {
+    ctx.save();
+    if (tr.rot) { ctx.translate(tr.px, tr.py); ctx.rotate(tr.rot); ctx.translate(-tr.px, -tr.py); }
+    var grad;
+    if (p.s === 'c') {
+      grad = ctx.createRadialGradient(p.cx - p.r * 0.3 + tr.dx, p.cy - p.r * 0.3 + tr.dy, p.r * 0.2, p.cx + tr.dx, p.cy + tr.dy, p.r);
+    } else {
+      grad = ctx.createLinearGradient(p.x, p.y, p.x, p.y + p.h);
+    }
+    grad.addColorStop(0, shade(p.tint, 26));
+    grad.addColorStop(1, shade(p.tint, -22));
+    ctx.globalAlpha = 0.84 * (alphaMul || 1);
+    ctx.fillStyle = grad;
+    platePath(p, tr);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(18,22,28,0.45)';
+    ctx.lineWidth = 5;
+    platePath(p, tr);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 3;
+    if (p.s === 'c') { ctx.beginPath(); ctx.arc(p.cx + tr.dx, p.cy + tr.dy, p.r - 7, 0, TAU); ctx.stroke(); }
+    else { rr(p.x + 7, p.y + 7, p.w - 14, p.h - 14, 18); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  /* ---------- board render ---------- */
+  function renderBoard() {
+    // backdrop
+    var bg = ctx.createLinearGradient(0, 0, 0, world.h);
+    bg.addColorStop(0, '#2b3a4a'); bg.addColorStop(1, '#1d2733');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, world.w, world.h);
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    for (var gx = 40; gx < world.w; gx += 56) for (var gy = 280; gy < 950; gy += 56) {
+      ctx.beginPath(); ctx.arc(gx, gy, 5, 0, TAU); ctx.fill();
+    }
+    var wg = ctx.createLinearGradient(0, 250, 0, 960);
+    wg.addColorStop(0, '#96683c'); wg.addColorStop(1, '#7c5228');
+    ctx.fillStyle = wg;
+    rr(28, 252, 664, 706, 30); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 6; ctx.stroke();
+
+    // rope links under plates
+    ctx.strokeStyle = 'rgba(240,220,170,0.85)';
+    ctx.lineWidth = 5;
+    ctx.setLineDash([10, 6]);
+    var drawnLink = {};
+    level.screws.forEach(function (sc) {
+      if (sc.link < 0 || drawnLink[sc.link] || state.st[sc.id] !== 0) return;
+      var other = level.screws.filter(function (s2) { return s2.link === sc.link && s2.id !== sc.id; })[0];
+      if (!other || state.st[other.id] !== 0) return;
+      drawnLink[sc.link] = true;
+      ctx.beginPath(); ctx.moveTo(sc.x, sc.y); ctx.lineTo(other.x, other.y); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    // plates by z, each followed by its own screws
+    var sorted = level.plates.slice().sort(function (a, b) { return a.z - b.z; });
+    sorted.forEach(function (p) {
+      if (p.dead) return;
+      if (SJ.plateRemaining(state, level, p.id) === 0) return; // falling handled by anims
+      var tr = SJ.plateTransform(state, level, p.id);
+      drawPlateBody(p, tr, 1);
+      p.screwIds.forEach(function (sid) {
+        var sc = screwById(sid);
+        if (state.st[sid] !== 0 || animatingScrew(sid)) return;
+        drawBoardScrew(sc);
+      });
+    });
+    // plate-less screws (after hammer)
+    level.screws.forEach(function (sc) {
+      if (sc.plateId >= 0 && level.plates[sc.plateId].dead && state.st[sc.id] === 0 && !animatingScrew(sc.id)) drawBoardScrew(sc);
+    });
+    // falling / smashed plates
+    anims.forEach(function (a) {
+      if (a.kind !== 'fall') return;
+      var p = a.plate;
+      ctx.save();
+      ctx.translate(0, a.fallY);
+      var c = SJ.plateCenter(p);
+      ctx.translate(c.x, c.y); ctx.rotate(a.rot * 0.35); ctx.translate(-c.x, -c.y);
+      ctx.globalAlpha = clamp(1 - Math.max(0, a.fallY - 480) / 260, 0, 1);
+      drawPlateBody(p, { dx: 0, dy: 0, rot: 0, px: 0, py: 0 }, 1);
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    });
+    // flying screws on top
+    anims.forEach(function (a) {
+      if (a.kind !== 'fly') return;
+      var t = clamp(a.t, 0, 1), e = 1 - Math.pow(1 - t, 2);
+      var mx = a.fx + (a.tx - a.fx) * e;
+      var my = a.fy + (a.ty - a.fy) * e - Math.sin(t * Math.PI) * 80;
+      drawScrewShape(mx, my, SCREW_R - 5 * e, a.screw.color, { star: a.screw.star, frozen: !SJ.isThawed(state, a.screw) && a.screw.thaw > 0 });
+    });
+  }
+  function drawBoardScrew(sc) {
+    var wob = (shakeT > 0 && shakeScrew === sc.id) ? Math.sin(shakeT * 60) * 4 : 0;
+    var frozen = sc.thaw > 0 && !SJ.isThawed(state, sc);
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.beginPath(); ctx.arc(sc.x, sc.y, SCREW_R + 3, 0, TAU); ctx.fill();
+    drawScrewShape(sc.x + wob, sc.y, SCREW_R, sc.color, { star: sc.star, frozen: frozen });
+    if (sc.star && !frozen) {
+      // star screws cannot be buffered: tiny no-buffer badge is the star itself
+    }
+  }
+
+  /* ---------- boxes & buffer render ---------- */
+  function drawBoxes() {
+    ctx.fillStyle = '#141a21';
+    rr(BOX_ZONE.x, BOX_ZONE.y, BOX_ZONE.w, BOX_ZONE.h, 22); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#93a5b5';
+    fitFont('收集盒', 25, 110);
+    ctx.textAlign = 'left';
+    ctx.fillText('收集盒', BOX_ZONE.x + 4, BOX_ZONE.y - 12);
+    state.actives.forEach(function (a, ai) {
+      var b = boxPos(ai);
+      var col = SJ.COLORS[a.color];
+      var pop = boxPopT > 0 ? 1 + Math.sin((0.35 - boxPopT) / 0.35 * Math.PI) * 0.04 : 1;
+      ctx.save();
+      ctx.translate(b.x + b.w / 2, b.y + b.h / 2);
+      ctx.scale(pop, pop);
+      ctx.translate(-(b.x + b.w / 2), -(b.y + b.h / 2));
+      var g = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
+      g.addColorStop(0, shade(col.hex, 18)); g.addColorStop(1, shade(col.hex, -26));
+      ctx.fillStyle = g;
+      rr(b.x, b.y, b.w, b.h, 18); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      fitFont(col.name + '色盒', 26, 110, 'bold');
+      ctx.textAlign = 'center';
+      ctx.fillText(col.name + '色盒', b.x + b.w / 2, b.y + 30);
+      for (var k = 0; k < 3; k++) {
+        var sp = boxSlotPos(ai, k);
+        ctx.fillStyle = 'rgba(0,0,0,0.32)';
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, 24, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2.5; ctx.stroke();
+      }
+      ctx.restore();
+    });
+    // screws already inside boxes: fill pips (skip ones still flying in)
+    state.actives.forEach(function (a, ai) {
+      var flyingIn = 0;
+      anims.forEach(function (an) { if (an.kind === 'fly' && an.destState === 2 && an.screw.color === a.color) flyingIn++; });
+      for (var k = 0; k < a.fill - flyingIn; k++) {
+        var sp = boxSlotPos(ai, k);
+        drawScrewShape(sp.x, sp.y, 21, a.color, {});
+      }
+    });
+    // next box preview
+    var nb = nextBoxColor();
+    if (nb) {
+      var nx = BOX_ZONE.x + BOX_ZONE.w - 128, ny = BOX_ZONE.y + 22;
+      ctx.fillStyle = 'rgba(255,255,255,0.1)';
+      rr(nx, ny, 112, 74, 14); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#aebfcc';
+      fitFont('下一个', 21, 80);
+      ctx.textAlign = 'center';
+      ctx.fillText('下一个', nx + 56, ny + 24);
+      drawScrewShape(nx + 56, ny + 52, 13, nb, {});
+    } else if (state.actives.length === 0) {
+      ctx.fillStyle = '#aebfcc';
+      fitFont('盒子收完了', 24, 160);
+      ctx.textAlign = 'center';
+      ctx.fillText('盒子收完了', BOX_ZONE.x + BOX_ZONE.w / 2, BOX_ZONE.y + 66);
+    }
+    ctx.textAlign = 'left';
+  }
+  function drawBuffer() {
+    ctx.fillStyle = '#20262e';
+    rr(BUF_ZONE.x, BUF_ZONE.y, BUF_ZONE.w, BUF_ZONE.h, 22); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#93a5b5';
+    fitFont('钉板（暂存）', 25, 170);
+    ctx.textAlign = 'left';
+    ctx.fillText('钉板（暂存）', BUF_ZONE.x + 4, BUF_ZONE.y - 12);
+    for (var i = 0; i < state.bufferCap; i++) {
+      var hp = bufferHolePos(i);
+      ctx.fillStyle = '#05080b';
+      ctx.beginPath(); ctx.arc(hp.x, hp.y, 29, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 3; ctx.stroke();
+    }
+    bufferOrder.forEach(function (sid, i) {
+      if (animatingScrew(sid)) return;
+      var hp = bufferHolePos(i);
+      var sc = screwById(sid);
+      drawScrewShape(hp.x, hp.y, 23, sc.color, { star: sc.star });
+    });
+    ctx.textAlign = 'left';
+  }
+
+  /* ---------- UI: buttons with jelly feedback ---------- */
+  function addButton(x, y, w, h, action, label, opts) {
+    opts = opts || {};
+    buttons.push({ x: x, y: y, w: w, h: h, action: action });
+    var anim = btnAnim[action] || 0;
+    var s = 1;
+    if (anim > 0) s = 1 - 0.13 * Math.sin(anim * Math.PI) + 0.03 * Math.sin(anim * Math.PI * 2);
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.scale(s, s);
+    ctx.translate(-(x + w / 2), -(y + h / 2));
+    ctx.fillStyle = opts.bg || 'rgba(255,255,255,0.92)';
+    rr(x, y, w, h, 16); ctx.fill();
+    if (opts.active) { ctx.strokeStyle = '#ffd873'; ctx.lineWidth = 4; rr(x, y, w, h, 16); ctx.stroke(); }
+    ctx.fillStyle = opts.fg || '#22303d';
+    fitFont(label, opts.font || 28, w - 14, 'bold');
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x + w / 2, y + h / 2 + (opts.font || 28) * 0.37);
+    ctx.restore();
+    ctx.textAlign = 'left';
+  }
+  function pressFx(action) { btnAnim[action] = 1; }
+
+  function drawHUD() {
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f5f7fa';
+    fitFont(TITLE, 46, 300, 'bold');
+    ctx.fillText(TITLE, world.w / 2, 66);
+    if (phase !== 'title') {
+      ctx.fillStyle = '#b9c7d4';
+      fitFont('第 ' + (levelIdx + 1) + ' 关 / 共 ' + SJ.LEVELS.length + ' 关', 30, 320);
+      ctx.fillText('第 ' + (levelIdx + 1) + ' 关 / 共 ' + SJ.LEVELS.length + ' 关', world.w / 2, 138);
+      ctx.fillStyle = '#8fa3b5';
+      fitFont('得分 ' + score, 27, 200);
+      ctx.textAlign = 'right';
+      ctx.fillText('得分 ' + score, world.w - 36, 208);
+      ctx.textAlign = 'center';
+      if (phase === 'playing' && !settingsOpen) {
+        addButton(30, 104, 116, 54, 'settings', '设置', { font: 27 });
+        addButton(30, 170, 116, 54, 'restart', '重开', { font: 27 });
+        if (hammerMode) {
+          ctx.fillStyle = '#ffd873';
+          fitFont('点一块铁板砸掉它！', 28, 380, 'bold');
+          ctx.fillText('点一块铁板砸掉它！', world.w / 2, 208);
+        }
+      }
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawBoosters() {
+    if (phase !== 'playing' || settingsOpen) return;
+    var y = 1210, w = 200, gap = 14, x0 = (world.w - (w * 3 + gap * 2)) / 2;
+    addButton(x0, y, w, 56, 'boost_hole', '加孔 ×' + boosters.hole, { font: 25, bg: boosters.hole > 0 ? 'rgba(255,216,115,0.95)' : 'rgba(160,160,160,0.6)' });
+    addButton(x0 + w + gap, y, w, 56, 'boost_hammer', '锤子 ×' + boosters.hammer, { font: 25, bg: boosters.hammer > 0 ? 'rgba(255,216,115,0.95)' : 'rgba(160,160,160,0.6)', active: hammerMode });
+    addButton(x0 + (w + gap) * 2, y, w, 56, 'boost_box', '加盒 ×' + boosters.box, { font: 25, bg: boosters.box > 0 ? 'rgba(255,216,115,0.95)' : 'rgba(160,160,160,0.6)' });
+  }
+
+  var ADVISORY = [
+    '健康游戏忠告',
+    '抵制不良游戏，拒绝盗版游戏。',
+    '注意自我保护，谨防受骗上当。',
+    '适度游戏益脑，沉迷游戏伤身。',
+    '合理安排时间，享受健康生活。'
+  ];
+  function drawTitle() {
+    ctx.fillStyle = 'rgba(10,14,18,0.55)';
+    ctx.fillRect(0, 0, world.w, world.h);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffd873';
+    fitFont('按颜色顺序，收走每一颗螺丝', 40, 600, 'bold');
+    ctx.fillText('按颜色顺序，收走每一颗螺丝', world.w / 2, 420);
+    ctx.fillStyle = '#e8eef4';
+    fitFont('收集盒一次只收一种颜色，收满 3 颗完成。', 27, 620);
+    ctx.fillText('收集盒一次只收一种颜色，收满 3 颗完成。', world.w / 2, 486);
+    ctx.fillText('别的颜色先放钉板暂存，钉板满了又没得收就卡住啦。', world.w / 2, 528);
+    drawScrewShape(world.w / 2 - 90, 610, 34, 'R', {});
+    drawScrewShape(world.w / 2, 610, 34, 'B', { star: true });
+    drawScrewShape(world.w / 2 + 90, 610, 34, 'G', {});
+    addButton(world.w / 2 - 140, 700, 280, 88, 'start', levelIdx > 0 ? '继续第 ' + (levelIdx + 1) + ' 关' : '开始游戏', { font: 34 });
+    addButton(world.w / 2 - 100, 812, 200, 64, 'settings', '设置', { font: 28 });
+    // health advisory
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    fitFont(ADVISORY[0], 26, 300, 'bold');
+    ctx.fillText(ADVISORY[0], world.w / 2, 1150);
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    for (var i = 1; i < ADVISORY.length; i++) {
+      fitFont(ADVISORY[i], 22, 560);
+      ctx.fillText(ADVISORY[i], world.w / 2, 1150 + i * 32);
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSettings() {
+    ctx.fillStyle = 'rgba(8,11,15,0.72)';
+    ctx.fillRect(0, 0, world.w, world.h);
+    var px = 130, py = 400, pw = 460, ph = 430;
+    ctx.fillStyle = '#f4f6f8';
+    rr(px, py, pw, ph, 26); ctx.fill();
+    ctx.fillStyle = '#22303d';
+    ctx.textAlign = 'center';
+    fitFont('设置', 40, 200, 'bold');
+    ctx.fillText('设置', px + pw / 2, py + 66);
+    addButton(px + 60, py + 104, pw - 120, 72, 'toggleSound', '音效：' + (muted ? '关' : '开'), { font: 30, bg: '#e3eaf1' });
+    addButton(px + 60, py + 196, pw - 120, 72, 'restart', '重开本关', { font: 30, bg: '#e3eaf1' });
+    addButton(px + 60, py + 288, pw - 120, 72, 'home', '返回主界面', { font: 30, bg: '#e3eaf1' });
+    addButton(px + pw - 64, py + 14, 50, 50, 'closeSettings', '×', { font: 32, bg: 'rgba(0,0,0,0.08)' });
+    ctx.textAlign = 'left';
+  }
+
+  function drawEnd(won) {
+    ctx.fillStyle = 'rgba(10,14,18,0.62)';
+    ctx.fillRect(0, 0, world.w, world.h);
+    ctx.textAlign = 'center';
+    if (won) {
+      var last = levelIdx >= SJ.LEVELS.length - 1;
+      ctx.fillStyle = '#ffd873';
+      fitFont(last ? '全部通关！' : '过关！', 64, 480, 'bold');
+      ctx.fillText(last ? '全部通关！' : '过关！', world.w / 2, 500);
+      ctx.fillStyle = '#e8eef4';
+      fitFont('得分 ' + score, 34, 300);
+      ctx.fillText('得分 ' + score, world.w / 2, 562);
+      addButton(world.w / 2 - 140, 640, 280, 84, last ? 'restartAll' : 'next', last ? '再玩一遍' : '下一关', { font: 32 });
+      addButton(world.w / 2 - 110, 748, 220, 68, 'home', '返回主界面', { font: 27 });
+    } else {
+      ctx.fillStyle = '#ff9d8a';
+      fitFont('钉板满了，卡住了！', 54, 540, 'bold');
+      ctx.fillText('钉板满了，卡住了！', world.w / 2, 500);
+      ctx.fillStyle = '#e8eef4';
+      fitFont(revived ? '再想想顺序，换个拆法。' : '复活可以给钉板多开 2 个孔。', 29, 540);
+      ctx.fillText(revived ? '再想想顺序，换个拆法。' : '复活可以给钉板多开 2 个孔。', world.w / 2, 562);
+      if (!revived) addButton(world.w / 2 - 170, 630, 340, 84, 'revive', '看广告复活 +2 孔', { font: 30 });
+      addButton(world.w / 2 - 120, 738, 240, 72, 'restart', '重开本关', { font: 29 });
+      addButton(world.w / 2 - 110, 834, 220, 64, 'home', '返回主界面', { font: 26 });
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawTutorial() {
+    if (tutStep < 0 || phase !== 'playing') return;
+    var allowed = tutAllowed();
+    if (tutStep === 2 || !allowed) {
+      if (tutStep === 2) {
+        ctx.fillStyle = 'rgba(20,26,33,0.88)';
+        rr(90, 300, 540, 74, 18); ctx.fill();
+        ctx.fillStyle = '#ffd873';
+        ctx.textAlign = 'center';
+        fitFont('学会了！剩下的螺丝自己拆吧', 29, 500, 'bold');
+        ctx.fillText('学会了！剩下的螺丝自己拆吧', world.w / 2, 348);
+        ctx.textAlign = 'left';
+      }
+      return;
+    }
+    // dim everything, re-light the allowed screws
+    ctx.fillStyle = 'rgba(8,10,14,0.55)';
+    ctx.fillRect(0, 240, world.w, 730);
+    var pulse = 1 + Math.sin(performance.now() / 240) * 0.12;
+    allowed.forEach(function (sid) {
+      var sc = screwById(sid);
+      if (state.st[sid] !== 0) return;
+      ctx.strokeStyle = '#ffd873';
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(sc.x, sc.y, (SCREW_R + 12) * pulse, 0, TAU); ctx.stroke();
+      drawScrewShape(sc.x, sc.y, SCREW_R, sc.color, { star: sc.star });
+    });
+    if (tutStep === 1) {
+      ctx.strokeStyle = '#ffd873';
+      ctx.lineWidth = 4;
+      rr(BUF_ZONE.x, BUF_ZONE.y, BUF_ZONE.w, BUF_ZONE.h, 22); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(20,26,33,0.92)';
+    rr(60, 268, 600, 84, 18); ctx.fill();
+    ctx.fillStyle = '#ffd873';
+    ctx.textAlign = 'center';
+    if (tutStep === 0) {
+      fitFont('第一步：点发光的红螺丝，收进收集盒', 28, 560, 'bold');
+      ctx.fillText('第一步：点发光的红螺丝，收进收集盒', world.w / 2, 320);
+    } else {
+      fitFont('第二步：点这颗绿螺丝，先放到钉板暂存', 28, 560, 'bold');
+      ctx.fillText('第二步：点这颗绿螺丝，先放到钉板暂存', world.w / 2, 320);
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawToast() {
+    if (!toast) return;
+    var a = clamp(toast.t / 0.4, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.fillStyle = 'rgba(16,20,26,0.9)';
+    var w = clamp(ctx.measureText(toast.text).width + 90, 240, 620);
+    fitFont(toast.text, 28, 560, 'bold');
+    w = clamp(ctx.measureText(toast.text).width + 90, 240, 640);
+    rr((world.w - w) / 2, 226, w, 58, 16); ctx.fill();
+    ctx.fillStyle = '#ffd873';
+    ctx.textAlign = 'center';
+    ctx.fillText(toast.text, world.w / 2, 264);
+    ctx.restore();
+    ctx.textAlign = 'left';
+  }
+
+  /* ---------- main render ---------- */
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#1d2733';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(dpr * fitScale, 0, 0, dpr * fitScale, dpr * ox, dpr * oy);
+    buttons = [];
+    renderBoard();
+    if (phase !== 'title') {
+      drawBoxes();
+      drawBuffer();
+      drawBoosters();
+    }
+    drawHUD();
+    drawTutorial();
+    if (phase === 'title') drawTitle();
+    if (settingsOpen) drawSettings();
+    if (phase === 'won') drawEnd(true);
+    if (phase === 'lost') drawEnd(false);
+    drawToast();
+  }
+
+  /* ---------- input ---------- */
+  function toWorld(e) {
+    return { x: (e.clientX - ox) / fitScale, y: (e.clientY - oy) / fitScale };
+  }
+  function plateAt(pt) {
+    var sorted = level.plates.slice().sort(function (a, b) { return b.z - a.z; });
+    for (var i = 0; i < sorted.length; i++) {
+      var p = sorted[i];
+      if (p.dead || SJ.plateRemaining(state, level, p.id) === 0) continue;
+      if (SJ.pointInPlate(p, SJ.plateTransform(state, level, p.id), pt.x, pt.y)) return p;
+    }
+    return null;
+  }
+  canvas.addEventListener('pointerdown', function (e) {
+    ensureAudio();
+    if (canvas.focus) canvas.focus();
+    var pt = toWorld(e);
+    for (var i = buttons.length - 1; i >= 0; i--) {
+      var b = buttons[i];
+      if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) {
+        pressFx(b.action);
+        handleAction(b.action);
+        e.preventDefault();
+        return;
+      }
+    }
+    if (phase === 'title') { startGame(); return; }
+    if (phase !== 'playing' || settingsOpen) return;
+    if (hammerMode) {
+      var plate = plateAt(pt);
+      if (plate) smashPlate(plate);
+      else { hammerMode = false; }
+      e.preventDefault();
+      return;
+    }
+    // screws: buffered screws first (they sit in the buffer zone), then board
+    var j, sc, dx, dy;
+    for (j = 0; j < bufferOrder.length; j++) {
+      sc = screwById(bufferOrder[j]);
+      var hp = bufferHolePos(j);
+      dx = pt.x - hp.x; dy = pt.y - hp.y;
+      if (dx * dx + dy * dy <= 40 * 40) { tapScrew(sc); e.preventDefault(); return; }
+    }
+    var sorted = level.screws.filter(function (s) { return state.st[s.id] === 0; })
+      .sort(function (a, b2) {
+        var za = a.plateId < 0 ? -1 : level.plates[a.plateId].z;
+        var zb = b2.plateId < 0 ? -1 : level.plates[b2.plateId].z;
+        return zb - za;
+      });
+    for (j = 0; j < sorted.length; j++) {
+      sc = sorted[j];
+      dx = pt.x - sc.x; dy = pt.y - sc.y;
+      if (dx * dx + dy * dy <= 42 * 42) { tapScrew(sc); break; }
+    }
+    e.preventDefault();
+  });
+  function handleAction(action) {
+    sfx.click();
+    if (action === 'start') startGame();
+    else if (action === 'next') nextLevel();
+    else if (action === 'restart') { loadLevel(levelIdx); phase = 'playing'; settingsOpen = false; emitPhase(); }
+    else if (action === 'restartAll') { score = 0; loadLevel(0); phase = 'playing'; emitPhase(); }
+    else if (action === 'revive') revive();
+    else if (action === 'settings') { settingsOpen = true; }
+    else if (action === 'closeSettings') { settingsOpen = false; }
+    else if (action === 'toggleSound') { muted = !muted; }
+    else if (action === 'home') { goTitle(); }
+    else if (action === 'boost_hole') useBooster('hole');
+    else if (action === 'boost_hammer') useBooster('hammer');
+    else if (action === 'boost_box') useBooster('box');
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'm' || e.key === 'M') { muted = !muted; return; }
+    if (phase === 'title' && (e.key === ' ' || e.key === 'Enter')) startGame();
+    else if (phase === 'won' && (e.key === ' ' || e.key === 'Enter')) { if (restartGuard <= 0) nextLevel(); }
+    else if (phase === 'lost' && (e.key === 'r' || e.key === 'R')) { loadLevel(levelIdx); phase = 'playing'; emitPhase(); }
+  });
+  window.addEventListener('blur', function () { /* keep running */ });
+
+  /* ---------- autoplay (playtest driver): greedy heuristic ---------- */
+  window.__autoplay = function () {
+    try {
+      if (phase === 'title') { startGame(); return; }
+      if (settingsOpen) { settingsOpen = false; return; }
+      if (phase === 'won') { if (restartGuard <= 0) nextLevel(); return; }
+      if (phase === 'lost') { if (!revived) revive(); else { loadLevel(levelIdx); phase = 'playing'; emitPhase(); } return; }
+      if (phase !== 'playing' || busy()) return;
+      var allowed = tutAllowed();
+      var moves = SJ.legalMoves(state, level);
+      if (allowed) moves = moves.filter(function (m) { return m.ids.every(function (id) { return allowed.indexOf(id) >= 0; }); });
+      if (!moves.length) return;
+      var nb = nextBoxColor();
+      var bufFree = state.bufferCap - SJ.bufferUsed(state);
+      var best = null, bestScore = -1e9;
+      moves.forEach(function (m) {
+        var s = 0, first = screwById(m.ids[0]);
+        if (m.dest === 'box') {
+          s += state.st[first.id] === 1 ? 95 : 100;
+          var pid = first.plateId;
+          if (pid >= 0 && SJ.plateRemaining(state, level, pid) === m.ids.filter(function (id) { return screwById(id).plateId === pid && state.st[id] === 0; }).length) s += 60;
+        } else {
+          s += 10;
+          if (nb && first.color === nb) s += 35;
+          if (first.plateId >= 0) s += (6 - SJ.plateRemaining(state, level, first.plateId)) * 5;
+          if (bufFree <= 1) s -= 60;
+          if (first.star) s -= 500;
+        }
+        if (s > bestScore) { bestScore = s; best = m; }
+      });
+      if (best) doMove(best);
+    } catch (e) { /* autoplay must never throw */ }
+  };
+
+  /* ---------- introspection + host messages ---------- */
+  function emitPhase() {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: 'dsh-game-studio', type: 'state', phase: phase, score: score }, '*');
+      }
+    } catch (e) { /* ignore */ }
+  }
+  function drawCharacter(g, key, size) {
+    g.save();
+    var oldCtx = ctx;
+    // draw with the raw 2d context g by temporarily swapping
+    if (key === 'hero') {
+      var r = size * 0.36;
+      var grad = g.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.15, 0, 0, r);
+      grad.addColorStop(0, '#f08a8e'); grad.addColorStop(0.55, '#e5484d'); grad.addColorStop(1, '#a92c31');
+      g.fillStyle = grad;
+      g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(35,40,46,0.8)'; g.lineWidth = r * 0.2; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-r * 0.52, 0); g.lineTo(r * 0.52, 0); g.moveTo(0, -r * 0.52); g.lineTo(0, r * 0.52); g.stroke();
+    } else if (key === 'enemy') {
+      g.fillStyle = '#4f83cc';
+      var w = size * 0.8, h = size * 0.54;
+      g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.fill();
+      g.fillStyle = '#ffd873';
+      [[-w / 4, 0], [w / 4, 0]].forEach(function (pt) {
+        g.beginPath(); g.arc(pt[0], pt[1], size * 0.07, 0, TAU); g.fill();
+      });
+    } else {
+      // pickup: collection box
+      g.fillStyle = '#e5484d';
+      var w2 = size * 0.72, h2 = size * 0.5;
+      g.beginPath(); g.rect(-w2 / 2, -h2 / 2, w2, h2); g.fill();
+      g.fillStyle = '#f2f4f7';
+      [-w2 / 4, 0, w2 / 4].forEach(function (off) {
+        g.beginPath(); g.arc(off, 0, size * 0.08, 0, TAU); g.fill();
+      });
+    }
+    g.restore();
+  }
+  var CHARACTERS = ['hero', 'enemy', 'pickup'];
+  function renderSlots(size) {
+    size = size || 256;
+    var out = {};
+    CHARACTERS.forEach(function (key) {
+      var c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      var g = c.getContext('2d');
+      g.translate(size / 2, size / 2);
+      drawCharacter(g, key, size * 0.86);
+      out[key] = c.toDataURL('image/png');
+    });
+    return out;
+  }
+  window.__renderSlots = renderSlots;
+  setTimeout(function () {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: 'dsh-game-studio', type: 'renders', renders: renderSlots(256) }, '*');
+      }
+    } catch (e) { /* ignore */ }
+  }, 400);
+
+  window.__gameState = function () {
+    function round(v) {
+      if (typeof v !== 'number' || isNaN(v)) return 0;
+      var r = Math.round(v * 100) / 100;
+      return r === 0 ? 0 : r;
+    }
+    return {
+      phase: phase,
+      time: round(elapsed),
+      score: round(score),
+      hearts: state ? state.bufferCap - SJ.bufferUsed(state) : 0,
+      shield: 0,
+      hero: { x: 0, y: 0 },
+      enemies: [],
+      pickups: bufferOrder.map(function (sid, i) { var hp = bufferHolePos(i); return { x: round(hp.x), y: round(hp.y) }; }),
+      world: { w: world.w, h: world.h },
+      fps: round(fps)
+    };
+  };
+  window.addEventListener('error', function (e) { postError(e && e.message ? e.message : 'Unknown error'); });
+  window.addEventListener('unhandledrejection', function (e) {
+    postError(e && e.reason && e.reason.message ? e.reason.message : String(e && e.reason));
+  });
+  function postError(message) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: 'dsh-game-studio', type: 'error', message: String(message).slice(0, 300) }, '*');
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- resize / boot / loop ---------- */
+  function resize() {
+    var cssW = window.innerWidth || canvas.clientWidth || 720;
+    var cssH = window.innerHeight || canvas.clientHeight || 1280;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
+    fitScale = Math.min(cssW / world.w, cssH / world.h);
+    ox = (cssW - world.w * fitScale) / 2;
+    oy = (cssH - world.h * fitScale) / 2;
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!lastTime) lastTime = now;
+    var dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    fpsFrames++; fpsAccum += dt;
+    if (fpsAccum >= 0.5) { fps = Math.round(fpsFrames / fpsAccum); fpsFrames = 0; fpsAccum = 0; }
+    update(dt);
+    render();
+  }
+  loadLevel(0);
+  levelIdx = maxUnlocked;
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
